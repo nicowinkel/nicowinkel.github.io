@@ -29,6 +29,7 @@ article, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
 	display: block;}
 
+
 body {
 	line-height: 1;
 }
@@ -3216,101 +3217,70 @@ input, select, textarea {
 	}
 
 /* Wrapper */
-/* Wrapper (first wrapper) */
-#wrapper {
-    -moz-transition: opacity 0.5s ease;
-    -webkit-transition: opacity 0.5s ease;
-    -ms-transition: opacity 0.5s ease;
-    transition: opacity 0.5s ease;
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-}
 
-/* Background for the first wrapper */
-#wrapper > .bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #212931;
-    background-image: url("../../images/overlay.png"), linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("../../images/bg_nw.png");
-    background-size: auto, auto, 100% auto;
-    background-position: center, center, top center;
-    background-repeat: repeat, no-repeat, no-repeat;
-    background-attachment: scroll, scroll, scroll;
-    z-index: -1;
-}
+	#wrapper {
+		-moz-transition: opacity 0.5s ease;
+		-webkit-transition: opacity 0.5s ease;
+		-ms-transition: opacity 0.5s ease;
+		transition: opacity 0.5s ease;
+		position: relative;
+		z-index: 1;
+		overflow: hidden;
+	}
 
-/* Background for the second wrapper (subpage) */
-#wrapper.second-wrapper > .bg {
-    background-image: url("../../images/subpage-bg.png"), linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("../../images/skitouren_landscape.jpg");
-    background-size: auto, auto, 100% auto;
-    background-position: center, center, top center;
-    background-repeat: no-repeat, no-repeat, no-repeat;
-    background-attachment: scroll, scroll, scroll;
-}
+		#wrapper > .bg {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: #212931;
+			background-image: url("../../images/overlay.png"), linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url("../../images/bg_nw.png");
+			background-size: auto,								auto,														100% auto;
+			background-position: center,								center,														top center;
+			background-repeat: repeat,								no-repeat,													no-repeat;
+			background-attachment: scroll,								scroll,														scroll;
+			z-index: -1;
+		}
 
-/* Fade-in effect */
-#wrapper.fade-in, #wrapper.second-wrapper.fade-in {
-    opacity: 1 !important; /* Ensure fade-in effect is applied */
-}
+			#wrapper > .bg.fixed {
+				position: fixed;
+				width: 100vw;
+				height: 100vh;
+			}
 
-/* Fade-in transition */
-#wrapper.fade-in:before, {
-    pointer-events: none;
-    -moz-transition: opacity 1s ease-in-out;
-    -webkit-transition: opacity 1s ease-in-out;
-    -ms-transition: opacity 1s ease-in-out;
-    transition: opacity 1s ease-in-out;
-    -moz-transition-delay: 0.75s;
-    -webkit-transition-delay: 0.75s;
-    -ms-transition-delay: 0.75s;
-    transition-delay: 0.75s;
-    background: #1e252d;
-    content: '';
-    display: block;
-    height: 100%;
-    left: 0;
-    opacity: 0;
-    position: fixed;
-    top: 0;
-    width: 100%;
-}
+		#wrapper.fade-in:before {
+			pointer-events: none;
+			-moz-transition: opacity 1s ease-in-out;
+			-webkit-transition: opacity 1s ease-in-out;
+			-ms-transition: opacity 1s ease-in-out;
+			transition: opacity 1s ease-in-out;
+			-moz-transition-delay: 0.75s;
+			-webkit-transition-delay: 0.75s;
+			-ms-transition-delay: 0.75s;
+			transition-delay: 0.75s;
+			background: #1e252d;
+			content: '';
+			display: block;
+			height: 100%;
+			left: 0;
+			opacity: 0;
+			position: fixed;
+			top: 0;
+			width: 100%;
+		}
 
-#wrapper.second-wrapper.fade-in:before {
-    pointer-events: none;
-    -moz-transition: opacity 0s ease-in-out;
-    -webkit-transition: opacity 0s ease-in-out;
-    -ms-transition: opacity 0s ease-in-out;
-    transition: opacity 1s ease-in-out;
-    -moz-transition-delay: 0s;
-    -webkit-transition-delay: 0s;
-    -ms-transition-delay: 0s;
-    transition-delay: 0s;
-    background: #263447;
-    content: '';
-    display: block;
-    height: 100%;
-    left: 0;
-    opacity: 0;
-    position: fixed;
-    top: 0;
-    width: 100%;
-}
+		body.is-preload #wrapper.fade-in:before {
+			opacity: 1;
+		}
 
-/* When the page is preloaded, make the fade-in visible */
-body.is-preload #wrapper.fade-in:before, body.is-preload #wrapper.second-wrapper.fade-in:before {
-    opacity: 1;
-}
+		@media screen and (orientation: portrait) {
 
-/* Adjust background size on mobile/portrait orientation */
-@media screen and (orientation: portrait) {
-    #wrapper > .bg, #wrapper.second-wrapper > .bg {
-        background-size: auto, auto, auto 175%;
-    }
-}
+			#wrapper > .bg {
+				background-size: auto,								auto,														auto 175%;
+			}
+
+		}
 
 /* Intro */
 
@@ -4718,31 +4688,3 @@ body.is-preload #wrapper.fade-in:before, body.is-preload #wrapper.second-wrapper
 		}
 
 	}
-
-
-.video {
-    border: 0;
-    display: inline-block;
-    position: relative;
-}
-
-.video.left {
-    float: left;
-    margin: 0 2rem 2rem 0;
-    top: 0.75rem;
-    max-width: 40%;  /* You can adjust this value */
-}
-
-.video.right {
-    float: right;
-    margin: 0 0 2rem 2rem;
-    top: 0.75rem;
-    max-width: 40%;  /* Adjust as needed */
-}
-
-#yt-video-left, #yt-video-right {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4/3; /* Ensures 16:9 ratio */
-    max-width: 100%;
-}
