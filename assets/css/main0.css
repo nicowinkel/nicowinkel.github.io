@@ -4740,12 +4740,11 @@ figcaption {
 }
 
 .olt-logo {
-  width: 26px;
-  height: 26px;
-  display: inline-block; /* Ensure it's treated like an inline element but allows box styling */
-  vertical-align: center; /* Aligns bottom of image with text baseline */
-  margin-right: 0.7rem;
-  margin-bottom: -0.08rem; /* Nudges the image upward */
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  vertical-align: -2px; /* sits on the text baseline like the icon glyphs, independent of font metrics */
+  margin: 0 7px; /* 22px + 2 x 7px = 36px, the same footprint as the other nav icons */
 }
 
 @media (max-width: 768px) {
